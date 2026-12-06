@@ -23,12 +23,10 @@ export 'src/png_compression.dart';
 /// ```
 ImageFile compress(ImageFileConfiguration param) {
   final input = param.input;
-  if (input.contentType == 'image/webp') return input;
-
   final config = param.config;
-  final image = img.decodeImage(input.rawBytes);
 
-  if (image != null) {
+  if (input.contentType == 'image/jpeg' || input.contentType == 'image/png') {
+    final image = img.decodeImage(input.rawBytes)!;
     List<int>? output;
     switch (config.outputType) {
       case OutputType.jpg:
@@ -45,7 +43,7 @@ ImageFile compress(ImageFileConfiguration param) {
       width: image.width,
       height: image.height,
     );
-  } else {
+  } else if (input.contentType == 'image/gif') {
     final animation = img.decodeGif(input.rawBytes);
     if (animation != null) {
       final output = img.encodeGif(
